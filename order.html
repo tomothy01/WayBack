@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Order | WayBack</title>
+  <style>
+    :root {
+      --primary: #1f5f6b;
+      --primary-dark: #164750;
+      --bg: #f8fafb;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --surface-alt: #f1f5f9;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text);
+      background-color: var(--bg);
+      line-height: 1.6;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 1.5rem;
+    }
+
+    .nav-container {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .back-link {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+
+    .back-link:hover {
+      color: var(--primary);
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 3rem auto;
+      padding: 0 1.5rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+    }
+
+    h1 {
+      font-size: 1.75rem;
+      margin-bottom: 0.4rem;
+      color: #0f172a;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+    }
+
+    /* Plan Toggle Tabs */
+    .plan-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+      background: var(--surface-alt);
+      padding: 0.35rem;
+      border-radius: 10px;
+      margin-bottom: 1.25rem;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: none;
+      padding: 0.65rem 0.75rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Order Summary */
+    .order-summary {
+      background: var(--surface-alt);
+      padding: 1rem 1.25rem;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
+      gap: 1rem;
+    }
+
+    .section-label {
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .order-perks {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin: 0 0 1.5rem 1.25rem;
+    }
+
+    .order-perks li {
+      margin-bottom: 0.3rem;
+    }
+
+    /* 3-Step Ordering Process */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .step {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .step strong {
+      display: block;
+      color: var(--text);
+      margin-bottom: 0.15rem;
+    }
+
+    /* Optional Inquiry Details */
+    .row {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .row.no-quantity {
+      grid-template-columns: 1fr;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 500;
+      margin-bottom: 0.35rem;
+      font-size: 0.95rem;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      padding: 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 1rem;
+      font-family: inherit;
+    }
+
+    input:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    /* Action Buttons */
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      margin-top: 0.5rem;
+    }
+
+    .btn {
+      display: inline-block;
+      text-align: center;
+      text-decoration: none;
+      padding: 0.9rem 1rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #ffffff;
+      border: 1px solid var(--primary);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-dark);
+      border-color: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background-color: var(--surface);
+      color: var(--primary);
+      border: 1px solid var(--primary);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--surface-alt);
+    }
+
+    .contact-direct {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 1.25rem;
+      text-align: center;
+    }
+
+    .contact-direct span {
+      display: block;
+    }
+
+    .contact-direct a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    @media (max-width: 600px) {
+      .plan-tabs,
+      .steps,
+      .row,
+      .actions {
+        grid-template-columns: 1fr;
+      }
+
+      .card {
+        padding: 1.5rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="nav-container">
+      <a href="simple site.html" class="logo">WayBack</a>
+      <a href="simple site.html" class="back-link">← Back</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="card">
+      <h1>Order Your WayBack</h1>
+      <p class="subtitle">Choose an option below, then email or call us to place your order. No card details are taken on this website.</p>
+
+      <div class="plan-tabs" role="tablist">
+        <button type="button" class="tab-btn active" id="tab-wristband" role="tab" aria-selected="true">
+          Wristband (£49.99)
+        </button>
+        <button type="button" class="tab-btn" id="tab-protection" role="tab" aria-selected="false">
+          Protection Plan (£12.99/mo)
+        </button>
+      </div>
+
+      <div class="order-summary">
+        <span id="item-name">WayBack NFC Safeguarding Wristband</span>
+        <span id="item-price">£49.99</span>
+      </div>
+
+      <p class="section-label">Features:</p>
+      <ul id="order-perks" class="order-perks"></ul>
+
+      <div class="steps">
+        <div class="step">
+          <strong>1. Send Inquiry</strong>
+          Email or call us with the item or service you would like.
+        </div>
+        <div class="step">
+          <strong>2. Confirm Details</strong>
+          We confirm availability, sizing, and delivery.
+        </div>
+        <div class="step">
+          <strong>3. Easy Payment</strong>
+          Pay securely via invoice or bank transfer once confirmed.
+        </div>
+      </div>
+
+      <div class="row" id="inquiry-row">
+        <div class="form-group" id="quantity-group">
+          <label for="quantity">Quantity</label>
+          <input type="number" id="quantity" min="1" value="1" />
+        </div>
+        <div class="form-group" id="notes-group">
+          <label for="notes">Optional Notes</label>
+          <textarea id="notes" rows="2" placeholder="e.g., Wrist size preference or any questions..."></textarea>
+        </div>
+      </div>
+
+      <div class="actions">
+        <a id="email-btn" href="mailto:orders@example.com" class="btn btn-primary">Email to Order</a>
+        <a id="phone-btn" href="tel:+447700900077" class="btn btn-secondary">Call to Order</a>
+      </div>
+
+      <p class="contact-direct">
+        <span>Office hours:</span>
+        <span>Mon - Fri: 8am - 5pm</span>
+        <span>Sat: 9am - 4pm</span>
+        <span>Sun: 10am - 3pm</span>
+      </p>
+    </div>
+  </main>
+
+  <script>
+    // =========================================================================
+    // REPLACE THESE WITH YOUR REAL EMAIL ADDRESS AND PHONE NUMBER:
+    // =========================================================================
+    const CONTACT_EMAIL = "tjbranton123@gmail.com";
+    const CONTACT_PHONE = "+44 7857 493449";
+
+    const PLANS = {
+      wristband: {
+        name: "WayBack NFC Safeguarding Wristband",
+        price: "£49.99",
+        supportsQuantity: true,
+        perks: [
+          "Waterproof, hypoallergenic everyday silicone",
+          "Built-in NFC chip with encrypted data",
+          "No batteries, no charging, no app download required",
+          "Adjustable sizing with secure fastening",
+          "Clear printed instruction card included for easy set up"
+        ]
+      },
+      protection: {
+        name: "WayBack Monthly Protection Plan",
+        price: "£12.99 / month",
+        supportsQuantity: false,
+        perks: [
+          "Full cover against loss or accidental damage",
+          "Fast, free replacement wristband if needed",
+          "Instant link transfer so your profile stays up to date",
+          "Flexible monthly cover — cancel anytime"
+        ]
+      }
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    let currentPlan = params.get("plan") === "protection" ? "protection" : "wristband";
+
+    const tabWristband = document.getElementById("tab-wristband");
+    const tabProtection = document.getElementById("tab-protection");
+    const itemNameEl = document.getElementById("item-name");
+    const itemPriceEl = document.getElementById("item-price");
+    const orderPerksEl = document.getElementById("order-perks");
+    const inquiryRowEl = document.getElementById("inquiry-row");
+    const quantityGroupEl = document.getElementById("quantity-group");
+    const quantityEl = document.getElementById("quantity");
+    const notesEl = document.getElementById("notes");
+    const emailBtn = document.getElementById("email-btn");
+    const phoneBtn = document.getElementById("phone-btn");
+
+    phoneBtn.href = `tel:${CONTACT_PHONE}`;
+
+    function updateEmailLink() {
+      const plan = PLANS[currentPlan];
+      const notes = notesEl.value.trim();
+
+      const subject = `Order Inquiry: ${plan.name}`;
+      let body = `Hello WayBack Team,\n\nI would like to order:\n- Item: ${plan.name} (${plan.price})\n`;
+
+      if (plan.supportsQuantity) {
+        const qty = Math.max(1, parseInt(quantityEl.value, 10) || 1);
+        body += `- Quantity: ${qty}\n`;
+      }
+
+      if (notes) {
+        body += `- Notes: ${notes}\n`;
+      }
+
+      body += `\nPlease let me know the next steps to confirm my order and payment.\n\nThank you!`;
+
+      emailBtn.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    }
+
+    function selectPlan(planKey) {
+      currentPlan = planKey;
+      const plan = PLANS[planKey];
+
+      tabWristband.classList.toggle("active", planKey === "wristband");
+      tabWristband.setAttribute("aria-selected", planKey === "wristband");
+
+      tabProtection.classList.toggle("active", planKey === "protection");
+      tabProtection.setAttribute("aria-selected", planKey === "protection");
+
+      itemNameEl.textContent = plan.name;
+      itemPriceEl.textContent = plan.price;
+
+      orderPerksEl.innerHTML = plan.perks.map(perk => `<li>${perk}</li>`).join("");
+
+      quantityGroupEl.hidden = !plan.supportsQuantity;
+      inquiryRowEl.classList.toggle("no-quantity", !plan.supportsQuantity);
+      if (!plan.supportsQuantity) {
+        quantityEl.value = "1";
+      }
+
+      updateEmailLink();
+    }
+
+    tabWristband.addEventListener("click", () => selectPlan("wristband"));
+    tabProtection.addEventListener("click", () => selectPlan("protection"));
+    quantityEl.addEventListener("input", updateEmailLink);
+    notesEl.addEventListener("input", updateEmailLink);
+
+    // Initialize page
+    selectPlan(currentPlan);
+  </script>
+</body>
+
+</html>
