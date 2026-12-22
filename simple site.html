@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SafeTap | NFC Dementia Safeguarding Wristband</title>
+  <style>
+    :root {
+      --primary: #1f5f6b;
+      --primary-dark: #164750;
+      --bg: #f8fafb;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --placeholder-bg: #eef2f6;
+      --placeholder-border: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text);
+      background-color: var(--bg);
+      line-height: 1.6;
+    }
+
+    /* Header / Navigation */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      margin-left: 1.5rem;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    nav a:hover {
+      color: var(--primary);
+    }
+
+    /* Shared Layout */
+    section {
+      padding: 4rem 1.5rem;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    h1,
+    h2,
+    h3 {
+      line-height: 1.25;
+      color: #0f172a;
+    }
+
+    h2 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: var(--muted);
+      max-width: 600px;
+      margin: 0 auto 2.5rem;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-block;
+      background-color: var(--primary);
+      color: #ffffff;
+      padding: 0.85rem 1.75rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: background 0.2s ease;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .btn:hover {
+      background-color: var(--primary-dark);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--primary);
+      border: 2px solid var(--primary);
+      margin-left: 0.75rem;
+    }
+
+    .btn-outline:hover {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    /* Image Placeholder Boxes */
+    .img-placeholder {
+      background-color: var(--placeholder-bg);
+      border: 2px dashed var(--placeholder-border);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #475569;
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 1.5rem;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: var(--surface);
+      padding: 4.5rem 1.5rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: var(--muted);
+      margin-bottom: 2rem;
+    }
+
+    .hero-img {
+      height: 360px;
+      width: 100%;
+    }
+
+    /* How It Works */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+
+    .step-card {
+      background: var(--surface);
+      padding: 2rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .step-number {
+      width: 40px;
+      height: 40px;
+      background: var(--primary);
+      color: #fff;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .step-card h3 {
+      margin-bottom: 0.5rem;
+    }
+
+    .step-card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Privacy Section */
+    .privacy {
+      background: var(--surface);
+    }
+
+    .privacy-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .privacy-img {
+      height: 280px;
+    }
+
+    .privacy-list {
+      list-style: none;
+      margin-top: 1.25rem;
+    }
+
+    .privacy-list li {
+      margin-bottom: 0.75rem;
+      padding-left: 1.5rem;
+      position: relative;
+      color: var(--text);
+    }
+
+    .privacy-list li::before {
+      content: "✓";
+      color: var(--primary);
+      font-weight: 700;
+      position: absolute;
+      left: 0;
+    }
+
+    /* Product & Order Section */
+    .product-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      background: var(--surface);
+      padding: 2.5rem;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      align-items: center;
+    }
+
+    .product-grid+.product-grid {
+      margin-top: 2rem;
+    }
+
+    .product-main-img {
+      height: 300px;
+      margin-bottom: 1rem;
+    }
+
+    .thumb-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+    }
+
+    .thumb-img {
+      height: 80px;
+      font-size: 0.75rem;
+    }
+
+    .price {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 0.75rem 0 1rem;
+    }
+
+    .specs {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 1.5rem;
+      padding-left: 1.2rem;
+    }
+
+    .specs li {
+      margin-bottom: 0.4rem;
+    }
+
+    /* FAQ Section */
+    .faq-list {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    details {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.15rem 1.25rem;
+      margin-bottom: 0.75rem;
+    }
+
+    summary {
+      font-weight: 600;
+      cursor: pointer;
+      color: #0f172a;
+    }
+
+    details p {
+      margin-top: 0.75rem;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Footer */
+    footer {
+      background: #0f172a;
+      color: #cbd5e1;
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+      font-size: 0.9rem;
+    }
+
+    .footer-links {
+      margin: 1rem 0;
+    }
+
+    .footer-links a {
+      color: #94a3b8;
+      text-decoration: none;
+      margin: 0 0.75rem;
+    }
+
+    .footer-links a:hover {
+      color: #ffffff;
+    }
+
+    /* Mobile Responsive */
+    @media (max-width: 768px) {
+
+      .hero-grid,
+      .steps-grid,
+      .privacy-grid,
+      .product-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero h1 {
+        font-size: 2rem;
+      }
+
+      nav {
+        display: none;
+      }
+
+      .btn-outline {
+        margin-left: 0;
+        margin-top: 0.75rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Navigation -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo">WayBack</a>
+      <nav>
+        <a href="#privacy">perks</a>
+        <a href="#order">Order</a>
+        <a href="#subscription">Protection</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <h1>One tap to help loved ones get home safely.</h1>
+        <p>
+          A comfortable and durable wristband that works using NFC (near field technology) that lets any helpful
+          passerby view contact details in seconds - no charging, no app, and no monthly hassle.
+        </p>
+        <a href="#order" class="btn">Order now</a>
+        <a href="#how-it-works" class="btn btn-outline">See How It Works</a>
+      </div>
+      <div class="img-placeholder hero-img">
+        [ Hero Image Placeholder: Close-up photo of the NFC wristband being worn ]
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section id="how-it-works">
+    <div class="container">
+      <h2>How It Works</h2>
+      <p class="section-subtitle">
+        Designed to be effortless for loved ones and care staff to set up and simple for anyone to use in a stressful
+        moment.
+      </p>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-number">1</div>
+          <h3>Set Up their Profile</h3>
+          <p>Simply tap the wristband, fill out a few details about the patient and you're all set!</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">2</div>
+          <h3>Wear Everyday</h3>
+          <p>Soft, extremely durable, and waterproof silicone means it stays comfortable on your wrist at all times
+            without causing irritation.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">3</div>
+          <h3>Tap to Connect</h3>
+          <p>If someone needs help, any passerby can tap their smartphone on the band to provide instant assistance
+            within seconds.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Privacy & Security -->
+  <section id="privacy" class="privacy">
+    <div class="container privacy-grid">
+      <div class="img-placeholder privacy-img">
+        [ Privacy Graphic Placeholder: Phone tapping wristband to show a safe contact screen ]
+      </div>
+      <div>
+        <h2>Perks of WayBack</h2>
+        <p style="color: var(--muted); margin-top: 0.5rem;">
+          See why WayBack is right for your loved one:
+        </p>
+        <ul class="privacy-list">
+          <li>Privacy by design: Only a name, photo, and preferred language are visible. All other details stay securely
+            hidden.</li>
+          <li>Always up to date: Update contact numbers, notes and more anytime without replacing the band.</li>
+          <li>One size fits all: Adjustable bands ensure it fits comfortably on any wrist size.</li>
+          <li>Optional peace of mind: Add monthly cover for £12.99 to protect against loss or accidental damage.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Product & Order Section -->
+  <section id="order">
+    <div class="container">
+      <h2>Choose Your Wristband</h2>
+      <p class="section-subtitle">
+        Everything you need to get started is included in the box with a simple printed setup guide.
+      </p>
+      <div class="product-grid">
+        <div>
+          <div class="img-placeholder product-main-img">
+            [ Main Product Image Placeholder ]
+          </div>
+        </div>
+        <div>
+          <h3>WayBack NFC Safeguarding Wristband</h3>
+          <div class="price">£49.99</div>
+          <ul class="specs">
+            <li>Waterproof, hypoallergenic everyday silicone</li>
+            <li>Built-in NFC chip with encrypted data</li>
+            <li>No batteries, no charging, no app download required</li>
+            <li>Adjustable sizing with secure fastening</li>
+            <li>Clear printed instruction card included for easy set up</li>
+          </ul>
+          <a href="buy.html" class="btn">Buy Now</a>
+        </div>
+      </div>
+
+      <!-- Monthly Protection Subscription -->
+      <div id="subscription" class="product-grid">
+        <div>
+          <div class="img-placeholder product-main-img">
+            [ Protection Plan Image Placeholder ]
+          </div>
+        </div>
+        <div>
+          <h3>WayBack Monthly Protection Plan</h3>
+          <div class="price">£12.99<span style="font-size: 1rem; font-weight: 500; color: var(--muted);"> / month</span>
+          </div>
+          <ul class="specs">
+            <li>Full cover against loss or accidental damage</li>
+            <li>Fast, free replacement wristband if needed</li>
+            <li>Instant link transfer so your profile stays up to date</li>
+            <li>Flexible monthly cover — cancel anytime</li>
+          </ul>
+          <a href="payment page.html" class="btn">Subscribe Now</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section id="faq">
+    <div class="container">
+      <h2>Frequently Asked Questions</h2>
+      <p class="section-subtitle">Quick answers for families and carers.</p>
+      <div class="faq-list">
+        <details>
+          <summary>Does the passerby need an app to scan the wristband?</summary>
+          <p>No. Most modern iPhone and Android smartphones read NFC tags automatically when tapped near the band.</p>
+        </details>
+        <details>
+          <summary>Does the wristband need to be charged?</summary>
+          <p>No. The NFC chip is completely passive and powered by the smartphone scanning it, so it never runs out of
+            battery.</p>
+        </details>
+        <details>
+          <summary>What happens if the wristband is lost?</summary>
+          <p>Don't worry—your important data stays safe. All sensitive information is locked behind password-protected
+            wall that strangers can't access, and you can immediately disable the wristband's link so no contact
+            details are shown.</p>
+        </details>
+        <details>
+          <summary>Is this a GPS tracker?</summary>
+          <p>No. Unlike GPS trackers that require daily charging and monthly SIM plans, this is a lightweight
+            identification wristband designed to help someone connect with family quickly if they are found wandering or
+            confused.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="contact">
+    <div class="container">
+      <p><strong>WayBack</strong> — Simple peace of mind for everyday life.</p>
+    </div>
+    <p style="color: #64748b; margin-top: 1rem;">&copy; 2026 WayBack. All rights reserved.</p>
+    </div>
+  </footer>
+
+</body>
+
+</html>
